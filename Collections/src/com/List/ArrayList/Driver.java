@@ -22,6 +22,8 @@ public class Driver {
 		 *  
 		 *  --> It Only increases the size of ArrayList when the default or given size is full then only it will increase the size
 		 *  	by 50% of the current size
+		 *  
+		 *  Only ArrayList have the concept of Capacity because it need the continue memory to store the data so it need space from the start
 		 */
 		ArrayList <String > list = new ArrayList<>();
 		list.add("Aman");

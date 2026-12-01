@@ -3,7 +3,7 @@ package com.List.ArrayList;
 import java.util.ArrayList;
 /**
  * Never use ArrayList for inserting or deleting element from the middle of the list 
- * it will increase the time complexity of the program because of shifting data
+ * it will increase the time complexity of the program because of shifting data due to continous space
  * 
  * Use ArrayList when we are searching on a random element using index
  * 
