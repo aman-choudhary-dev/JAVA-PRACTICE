@@ -1,6 +1,6 @@
 package com.Set.HashSet;
 /**
- * Set have the ability to store unique value 
+ * Set have the ability to store unique value , UnOrdered , and only one null
  * 
  * how? It give an unique hashCode to the every element which calculated to be the same for the same value and calculate its index 
  * 
