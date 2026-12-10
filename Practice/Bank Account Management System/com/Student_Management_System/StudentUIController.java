@@ -1,0 +1,54 @@
+package com.Student_Management_System;
+
+import java.util.Scanner;
+
+public class StudentUIController {
+	static void doRegistration(Scanner sc)
+			throws DuplicateEmailException, InvalidAgeException, DuplicateStudentException {
+		System.out.println("Enter Email");
+		String email = sc.next();
+		System.out.println("Enter name");
+		String name = sc.next();
+		System.out.println("Enter age");
+		int age;
+		try {
+			age = sc.nextInt();
+
+		} catch (InvalidAgeException e) {
+			System.out.println("Below age 16 student not allowed to register");
+			age = sc.nextInt();
+		}
+		System.out.println("Enter Registration Id");
+		int id = sc.nextInt();
+		try {
+
+			StudentManager.doRegister(new Student(id, name, email, age));
+		} catch (DuplicateEmailException e) {
+			System.out.println("Duplicate Emails are not allowed");
+		} catch (DuplicateStudentException e) {
+			System.out.println("There already a student with the same registration id");
+		} catch (Exception e) {
+			System.out.println("Invalid Credentials");
+		}
+	}
+
+	static void searching(Scanner sc) throws StudentNotFoundException {
+		System.out.println("Enter Registration Id");
+		int id = sc.nextInt();
+		try {
+			StudentManager.searchById(id);
+		} catch (StudentNotFoundException e) {
+			System.out.println("couldn't fetch the student details ");
+		}
+	}
+
+	static void removeStudent(Scanner sc) throws StudentNotFoundException {
+		System.out.println("Enter Registration Id");
+		int id = sc.nextInt();
+		try {
+			StudentManager.removeStudent(id);
+		} catch (StudentNotFoundException e) {
+			System.out.println("Student Information Not found ");
+		}
+	}
+}

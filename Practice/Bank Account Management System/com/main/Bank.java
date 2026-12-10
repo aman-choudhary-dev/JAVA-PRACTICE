@@ -1,4 +1,4 @@
-package com.Main;
+package com.main;
 import com.Accounts.Users;
 
 class Bank{
