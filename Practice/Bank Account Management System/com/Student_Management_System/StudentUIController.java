@@ -3,10 +3,10 @@ package com.Student_Management_System;
 import java.util.Scanner;
 
 public class StudentUIController {
-	static void doRegistration(Scanner sc)
-			throws DuplicateEmailException, InvalidAgeException, DuplicateStudentException {
+	static void doRegistration(Scanner sc) 		throws DuplicateEmailException, InvalidAgeException, DuplicateStudentException 
+	{
 		System.out.println("Enter Email");
-		String email = sc.next();
+		String email = sc.next().toLowerCase();
 		System.out.println("Enter name");
 		String name = sc.next();
 		System.out.println("Enter age");
@@ -17,6 +17,9 @@ public class StudentUIController {
 		} catch (InvalidAgeException e) {
 			System.out.println("Below age 16 student not allowed to register");
 			age = sc.nextInt();
+		} catch(NumberFormatException e) {
+			System.out.println("Enter valid age in Numbers");
+			age =sc.nextInt();
 		}
 		System.out.println("Enter Registration Id");
 		int id = sc.nextInt();
@@ -32,17 +35,19 @@ public class StudentUIController {
 		}
 	}
 
-	static void searching(Scanner sc) throws StudentNotFoundException {
+	static void searching(Scanner sc) throws StudentNotFoundException 
+	{
 		System.out.println("Enter Registration Id");
 		int id = sc.nextInt();
 		try {
-			StudentManager.searchById(id);
+			Student s = StudentManager.searchById(id);
 		} catch (StudentNotFoundException e) {
 			System.out.println("couldn't fetch the student details ");
 		}
 	}
 
-	static void removeStudent(Scanner sc) throws StudentNotFoundException {
+	static void removeStudent(Scanner sc) throws StudentNotFoundException 
+	{
 		System.out.println("Enter Registration Id");
 		int id = sc.nextInt();
 		try {

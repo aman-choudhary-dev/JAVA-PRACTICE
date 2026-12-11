@@ -20,7 +20,10 @@ public class StudentManager {
 			throw new DuplicateEmailException("Email already Registered");
 		} else if (student.getAge() < 16) {
 			throw new InvalidAgeException("Student Below 16 Can't be registered");
-		} else {
+		} else if (list.contains(student)) {
+			throw new DuplicateStudentException("Duplicate student can't be registered");
+		}
+		else {
 			emails.add(email);
 			list.add(student);
 			System.out.println("Student got Registered");
@@ -39,18 +42,19 @@ public class StudentManager {
 	 * Will search inside the list by using the id of student if couldn't found it will throw an exception
 	 * @param id
 	 */
-	static void searchById(int id) {
+	static Student searchById(int id) {
 		boolean foundId = false;
 		for (Student s : list) {
 			if (s.getId() == id) {
 				foundId = true;
 				System.out.println(s.toString());
-				return;
+				return s;
 			}
 		}
 		if (foundId == false) {
 			throw new StudentNotFoundException("Student Not Found On The List");
 		}
+		return null;
 	}
 	/**
 	 * To remove student data from the list using id
@@ -62,7 +66,9 @@ public class StudentManager {
 			if (s.getId() == id) {
 				foundId = true;
 				emails.remove(s.getEmail());
+				
 				list.remove(s);
+				break;
 			}
 		}
 		if (foundId == false) {
