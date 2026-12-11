@@ -25,11 +25,13 @@ public class Driver {
 				break;
 			case 3:
 				StudentUIController.searching(sc);
+				break;
 			case 4:
 				StudentUIController.removeStudent(sc);
 				break;
 			case 5:
 				StudentManager.displayUniqueEmails();
+				break;
 			default:
 				break;
 			}
