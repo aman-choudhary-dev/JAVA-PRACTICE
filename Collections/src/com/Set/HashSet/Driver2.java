@@ -11,21 +11,21 @@ import java.util.HashSet;
  * 
  * HashCode & (Capacity -1) to calculate the index
  * 
- * If two object generate same hashcode (BLR two times ) then it check by
+ * If two object generate same hashCode (BLR two times ) then it check by
  * calling the equals method to check if they are equal then it will not do
  * anything but
  * 
- * In cases JVM generate same hashcode for two diff element then they get sotred
+ * In cases JVM generate same hashCode for two different element then they get stored
  * in the same address How?????
  * 
- * Set stored the datas in the form of singly linked list Node after calculating
- * the addresss. Note that all data is a LinkedList on their own they are not
+ * Set stored the data in the form of singly linked list Node after calculating
+ * the address. Note that all data is a LinkedList on their own they are not
  * sharing the Same linkedList object But in case of HashCollison What happen is
- * they give same addresss then it will call equal method and if it gives true
+ * they give same address then it will call equal method and if it gives true
  * it will skip it otherwise if it is false then it will joined the node at the
  * previous LinkedList in that address so two object will be there in single
  * address In case of calling contains method on that linked list it will return
- * true if it in the list but time complexity will be more in this case
+ * true if it in the list but time complexity will be more in this case O(n)
  * 
  */
 public class Driver2 {

@@ -1,10 +1,18 @@
 package com.Student_Management_System;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class StudentUIController {
-	static void doRegistration(Scanner sc) 		throws DuplicateEmailException, InvalidAgeException, DuplicateStudentException 
-	{
+	/**
+	 * will get the input from the user and call create an object of student and send it over the to the student manager class
+	 * @param sc
+	 * @throws DuplicateEmailException
+	 * @throws InvalidAgeException
+	 * @throws DuplicateStudentException
+	 */
+	static void doRegistration(Scanner sc)
+			throws DuplicateEmailException, InvalidAgeException, DuplicateStudentException {
 		System.out.println("Enter Email");
 		String email = sc.next().toLowerCase();
 		System.out.println("Enter name");
@@ -17,14 +25,13 @@ public class StudentUIController {
 		} catch (InvalidAgeException e) {
 			System.out.println("Below age 16 student not allowed to register");
 			age = sc.nextInt();
-		} catch(NumberFormatException e) {
+		} catch (InputMismatchException e) {
 			System.out.println("Enter valid age in Numbers");
-			age =sc.nextInt();
+			age = sc.nextInt();
 		}
 		System.out.println("Enter Registration Id");
 		int id = sc.nextInt();
 		try {
-
 			StudentManager.doRegister(new Student(id, name, email, age));
 		} catch (DuplicateEmailException e) {
 			System.out.println("Duplicate Emails are not allowed");
@@ -35,9 +42,8 @@ public class StudentUIController {
 		}
 	}
 
-	static void searching(Scanner sc) throws StudentNotFoundException 
-	{
-		System.out.println("Enter Registration Id");
+	static void searching(Scanner sc) throws StudentNotFoundException {
+		System.out.println("Enter Registration Id U Want To Search");
 		int id = sc.nextInt();
 		try {
 			Student s = StudentManager.searchById(id);
@@ -46,9 +52,8 @@ public class StudentUIController {
 		}
 	}
 
-	static void removeStudent(Scanner sc) throws StudentNotFoundException 
-	{
-		System.out.println("Enter Registration Id");
+	static void removeStudent(Scanner sc) throws StudentNotFoundException {
+		System.out.println("Enter Registration Id U Want To Delete");
 		int id = sc.nextInt();
 		try {
 			StudentManager.removeStudent(id);

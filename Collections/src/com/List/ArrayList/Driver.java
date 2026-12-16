@@ -19,8 +19,8 @@ public class Driver {
 		 * size of it By Default - 10 <--- but it only do that after first element is
 		 * added on the list
 		 * 
-		 * --> It checks the continous memory space where it can sit there only it will
-		 * create a new space which is continous for the list to be stored
+		 * --> It checks the continuous memory space where it can sit then only it will
+		 * create a new space which is continuous for the list to be stored
 		 * 
 		 * --> It Only increases the size of ArrayList when the default or given size is
 		 * full then only it will increase the size by 50% of the current size
@@ -37,9 +37,9 @@ public class Driver {
 		list.get(5);
 		/**
 		 * How Data is searched inside the memory ? it has a formula to search for it
-		 * which is baseAddress(dataTypeSize * index) BaseAddress : - > when we create
-		 * an array the 0th index store the starting of that contnous memory address so
-		 * that it is easy to calculate further addres of other index
+		 * which is baseAddress+(dataTypeSize * index) BaseAddress : - > when we create
+		 * an array the 0th index store the starting of that continuous memory address so
+		 * that it is easy to calculate further address of other index
 		 */
 		System.out.println("End");
 	}

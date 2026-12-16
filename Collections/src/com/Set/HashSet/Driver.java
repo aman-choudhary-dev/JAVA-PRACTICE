@@ -7,7 +7,7 @@ package com.Set.HashSet;
  * the same for the same value and calculate its index
  * 
  * and when we try to add the same value again on the set it calculate the same
- * value and try to add the value at the same space and found there already
+ * value and try to add the value at the same space and found there's already a
  * object there so it avoid the duplicate value
  * 
  * HashCode is in the Object class which can be override by other classes as

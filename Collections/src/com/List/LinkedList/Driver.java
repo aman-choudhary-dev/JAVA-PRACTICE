@@ -13,7 +13,7 @@ import java.util.LinkedList;
  * whenever a LL object is created it save first and last element of the LL and
  * every element have their own data and reference of the next and previous data
  * 
- * first and last element have the is next and previous as Null
+ * first and last element have the  next and previous as Null
  */
 public class Driver {
 	public static void main(String[] args) {
@@ -33,8 +33,8 @@ public class Driver {
 		 * Random Read will O(n) since we will have to traverse the whole list one by
 		 * one using reference of the next object
 		 * 
-		 * Deleting from the LinkedList will have Time Complexity of( O(n) ) Because
-		 * adding only take O(1) but travesrsing to the point will take O(n)
+		 * Deleting from the LinkedList will have Time Complexity of( O(n) ) Because adding and 
+		 * removing only take O(1) but traversing to the point will take O(n)
 		 */
 	}
 }

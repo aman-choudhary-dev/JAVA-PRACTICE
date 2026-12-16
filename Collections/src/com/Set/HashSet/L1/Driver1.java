@@ -4,13 +4,13 @@ import java.util.HashSet;
 import java.util.Set;
 /**
  * Contract Between Equals And HashCode method is 
- * 1. -> if two object are equals mean equals() return true then they should have the same hashCode as well. Breaking this will break hash relate collection
+ * 1. -> if two object are meaningfully equals mean equals() return true then they should have the same hashCode as well. Breaking this will break hash related collection
  * 2. -> If two Object has Same hashCode that mean they may or not be equals. Returning diff hashCode for diff object is always recommended to avoid hash Collisions
  * 
- * For this eg if we override onlt hash and return constant no they all will be added to the same bucket in the set becoming a linked list if there equal method is
+ * For this eg if we override only hash and return constant then they all will be added to the same bucket in the set becoming a linked list if there equal method is
  * not over ride they will be consider diff while checking equal and will be stored as diff nodes
  * 
- * In cases like this where multiple object have the same hascode but equals returning false  they become a red black balance tree  if they satisfy the condition
+ * In cases like this where multiple object have the same hashCode but equals returning false  they become a red black balance tree  if they satisfy the condition
  * 
  * ( Note -> This only started happening From Java 8 before that they used to be in a linked list but when searching one element it was taking longer time O(n) while hash Collisions
  * Treeify - > Minimum capacity should be ( 64 ) and when the 9 nodes are added to the linked list when all of them have the same hashCode but equal return false

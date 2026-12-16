@@ -6,7 +6,7 @@ package com.Set.TreeSet.L1;
  * it check return value and based on that it shift the node to left or right
  * 
  * Note imp - > when one side start to grow larger in height ( double the other side ) then the rotation will happen and the root of the tree will 
- * change following the principle that lower data are on the left and larger datas on the right
+ * change following the principle that lower data are on the left and larger data on the right
  * 
  * If we try to add custom classes on the tress set it will try to call compareTo method which is in comparable interface if we 
  * haven't implemented it then it will the method which it doesn't even know about and it will throw ClassCastException

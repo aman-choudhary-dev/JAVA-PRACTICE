@@ -27,7 +27,7 @@ public class Student {
 	@Override
 	public boolean equals(Object o) {
 		Student student = (Student) o;
-		if(this.email == student.email) {
+		if(this.email.equals(student.email)) {
 			return true;
 		}
 		return false;

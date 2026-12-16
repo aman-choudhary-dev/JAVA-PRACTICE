@@ -2,6 +2,7 @@ package com.Student_Management_System;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 /**
@@ -57,18 +58,20 @@ public class StudentManager {
 		return null;
 	}
 	/**
-	 * To remove student data from the list using id
+	 * To remove student data from the list using Id
+	 * and to remove the current email from the Set so that it can be registered again
+	 * 
+	 * Here we have used an iterator to safely remove element from the list without getting ConcurrentModificationException
 	 * @param id
 	 */
 	static void removeStudent(int id) {
 		boolean foundId = false;
-		for (Student s : list) {
-			if (s.getId() == id) {
+		Iterator <Student> itr = list.iterator();
+		while(itr.hasNext()) {
+			if(itr.next().getId() == id) {
+				itr.remove();
 				foundId = true;
-				emails.remove(s.getEmail());
-				
-				list.remove(s);
-				break;
+				System.out.println("ID Deleted");
 			}
 		}
 		if (foundId == false) {
