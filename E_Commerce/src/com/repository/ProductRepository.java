@@ -1,0 +1,56 @@
+package com.repository;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+import com.model.*;
+
+public class ProductRepository {
+	public static List<Product> productList = new ArrayList<Product>();
+	
+	static {
+		 	productList.add(new Product(101, "iPhone 15", "Electronics", 65000, 10, "Apple"));
+		   	productList.add(new Product(102, "Galaxy S24", "Electronics", 72000, 15, "Samsung"));
+		   	productList.add(new Product(103, "MacBook Air", "Laptop", 95000, 5, "Apple"));
+		   	productList.add(new Product(104, "ThinkPad E14", "Laptop", 68000, 8, "Lenovo"));
+		   	productList.add(new Product(105, "Sony WH-1000XM5", "Headphones", 25000, 20, "Sony"));
+		   	productList.add(new Product(106, "AirPods Pro", "Accessories", 22000, 12, "Apple"));
+		   	productList.add(new Product(107, "Dell Monitor", "Monitor", 18000, 7, "Dell"));
+		   	productList.add(new Product(108, "Logitech MX Master 3S", "Accessories", 9500, 25, "Logitech"));
+		   	productList.add(new Product(109, "Canon EOS R50", "Camera", 75000, 4, "Canon"));
+		   	productList.add(new Product(110, "Samsung T7 SSD", "Storage", 8500, 30, "Samsung"));
+	}
+	public static void viewList() {
+		Iterator<Product> itr = productList.iterator();
+		while(itr.hasNext()) {
+			System.out.println(itr.next());
+		}
+	}
+	public static void searchList(int id) {
+		for(Product p : productList) {
+			if(p.getProductId() == id) {
+				System.out.println(p.toString());
+			}
+		}
+		System.out.println("Search Ended");
+	}
+	public static void updateList(int id , int price) {
+		for(Product p : productList) {
+			if(p.getProductId() == id) {
+				p.setPrice(price);
+				System.out.println("Updated");
+			}
+		}
+	}
+	public static void deleteList(int id) {
+		Iterator<Product> itr  = productList.iterator();
+		while(itr.hasNext()) {
+			Product p = itr.next();
+			if(p.getProductId() == id) {
+				itr.remove();
+				System.out.println("Removed From the Product list");
+			}
+		}
+	}
+}

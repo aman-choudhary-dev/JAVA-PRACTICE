@@ -21,12 +21,23 @@ public class Driver3 {
 			list.add("Akash");
 			
 			Iterator<String > itr  = list.iterator();
-			
+			/*
+			 * .next() return the current element and moved the cursor and hasNext() only check if next element is present or not
+			 */
 			while(itr.hasNext()) {
 				String element = itr.next();
+				String element1 = itr.next();
+				String element2 = itr.next();
+				itr.remove(); // delete the last element return by .next() so it will remove akash since it was the last element
+			//	itr.remove();
+//				String element3 = itr.next();
+//				itr.remove();
 				System.out.println(element);
+				System.out.println(element1);
+				System.out.println(element2);
 //				list.remove(0); will throw an ConcureentModificationException also known as FailFast
 				
 			}
+			System.out.println(list);
 	}
 }
