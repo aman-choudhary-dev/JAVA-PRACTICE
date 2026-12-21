@@ -17,7 +17,11 @@ public class CartItem {
 	}
 	@Override
 	public String toString() {
-	    return "ID : " + productId +"  Product Name : " + productName +"  Price : " + price +"  Quantity : " + quantity +"  Total Price : " + totalPrice;
+	    return "| ID : " + productId +
+	           " | Product Name : " + productName +
+	           " | Price : Rs. " + price +
+	           " | Quantity : " + quantity +
+	           " | Total Price : Rs. " + totalPrice + " |";
 	}
 
 	public int getProductId() {

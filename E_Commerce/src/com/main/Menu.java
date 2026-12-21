@@ -8,10 +8,17 @@ public class Menu {
 		Scanner sc = new Scanner(System.in);
 		int n = 0;
 		while (n != 3) {
-			System.out.println("======================================");
-			System.out.println("======= Welcome To E- Commerce =======");
-			System.out.println("======================================");
-			System.out.println("1. Admin \n2. Customer \n3. Exit ");
+			System.out.println("\n");
+			System.out.println("================================================");
+			System.out.println("           🛒 E-COMMERCE SYSTEM               ");
+			System.out.println("================================================");
+			System.out.println("                 MAIN MENU                      ");
+			System.out.println("------------------------------------------------");
+			System.out.println("   [1]  Admin Portal");
+			System.out.println("   [2]  Customer Portal");
+			System.out.println("   [3]  Exit Application");
+			System.out.println("------------------------------------------------");
+			System.out.print("   Enter your choice : ");
 			try {
 				n = sc.nextInt();
 				switch (n) {
@@ -24,12 +31,32 @@ public class Menu {
 					break;
 				}
 				case 3: {
-					System.out.println("=== Application Closed ===");
+					System.out.println();
+					System.out.println("+------------------------------------------------+");
+					System.out.println("|                                                |");
+					System.out.println("|             APPLICATION CLOSED                 |");
+					System.out.println("|                                                |");
+					System.out.println("|          Thank you for shopping with us!       |");
+					System.out.println("|                                                |");
+					System.out.println("+------------------------------------------------+");
 					break;
 				}
+				default : System.out.println();
+				System.out.println("+------------------------------------------------+");
+				System.out.println("|                  INVALID INPUT                 |");
+				System.out.println("+------------------------------------------------+");
+				System.out.println("|       Please enter a valid menu option!        |");
+				System.out.println("+------------------------------------------------+");
+	
+				break;
 				}
 			} catch (InputMismatchException e) {
-				System.out.println("Enter valid integer between 1-3 ");// will give an warning 
+				System.out.println();
+				System.out.println("+------------------------------------------------+");
+				System.out.println("|                  INVALID INPUT                |");
+				System.out.println("+------------------------------------------------+");
+				System.out.println("|       Please enter a valid menu option!        |");
+				System.out.println("+------------------------------------------------+");// will give an warning 
 				sc.next(); // this line will consume the wrong input given by the user
 			}
 		}

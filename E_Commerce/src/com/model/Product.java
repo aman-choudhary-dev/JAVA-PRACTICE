@@ -68,7 +68,11 @@ public class Product {
 	
 	@Override
 	public String toString() {
-		return "ID : " + productId +"  Name : "  +productName + " Price : " + price + "  Quantity : " + quantity + "  Category : " + category;
+	    return "| ID : " + productId +
+	           " | Name : " + productName +
+	           " | Price : Rs. " + price +
+	           " | Qty : " + quantity +
+	           " | Category : " + category + " |";
 	}
 
 }

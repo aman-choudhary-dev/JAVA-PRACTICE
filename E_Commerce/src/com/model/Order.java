@@ -8,7 +8,7 @@ public class Order {
 	private Integer customerId;
 	public  List<CartItem> items = new ArrayList<CartItem>();
 	private int totalAmount;
-	private String orderStatus;
+	private String orderStatus = "NO ORDER";
 	private String orderDate;
 
 	public Order(int orderId, Integer customerId, List<CartItem> cartItems,int totalAmount, String orderStatus, String orderDate) {
@@ -22,12 +22,20 @@ public class Order {
 	}
 	@Override
 	public String toString() {
-	    return "Order ID : " + orderId +
-	           "\nCustomer ID : " + customerId +
-	           "\nItems : " + items +
-	           "\nTotal Amount : " + totalAmount +
-	           "\nOrder Status : " + orderStatus +
-	           "\nOrder Date : " + orderDate;
+	    return "\n+------------------------------------------------+" +
+	           "\n|                  ORDER DETAILS                 |" +
+	           "\n+------------------------------------------------+" +
+	           "\n|  Order ID     : " + orderId +
+	           "\n|  Customer ID  : " + customerId +
+	           "\n|  Order Status : " + orderStatus +
+	           "\n|  Order Date   : " + orderDate +
+	           "\n+------------------------------------------------+" +
+	           "\n|  ORDER ITEMS                                   |" +
+	           "\n+------------------------------------------------+" +
+	           "\n" + items +
+	           "\n+------------------------------------------------+" +
+	           "\n|  Total Amount : Rs. " + totalAmount +
+	           "\n+------------------------------------------------+";
 	}
 
 	public int getOrderId() {

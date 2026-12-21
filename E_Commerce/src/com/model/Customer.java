@@ -26,7 +26,11 @@ public class Customer {
 	}
 	@Override
 	public String toString() {
-		return "ID : " + customerId + "  Name : " + customerName + "  Email : " + email + "  MbNo : " + mbNo + "  Address : " + address;
+	    return "| ID : " + customerId +
+	           " | Name : " + customerName +
+	           " | Email : " + email +
+	           " | Mobile : " + mbNo +
+	           " | Address : " + address + " |";
 	}
 
 	public Integer getCustomerId() {
