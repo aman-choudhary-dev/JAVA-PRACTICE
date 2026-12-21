@@ -65,7 +65,6 @@ public class ProductService {
 		System.out.println("+------------------------------------------------+");
 		System.out.println("|                 SEARCH PRODUCT                 |");
 		System.out.println("+------------------------------------------------+");
-
 		System.out.print("  Enter Product ID : ");
 		int id = sc.nextInt();
 		try {

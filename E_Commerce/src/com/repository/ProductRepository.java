@@ -87,4 +87,15 @@ public class ProductRepository {
 
 		}
 	}
+
+	public static void searchList(String name) {
+	
+		Iterator<Product> itr = productList.iterator();
+		while (itr.hasNext()) {
+			Product p = itr.next();
+			if (p.getProductName().equals(name)) {
+				System.out.println();
+			}
+		}
+	}
 }
